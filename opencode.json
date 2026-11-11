@@ -1,0 +1,20 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "model": "ollama/gemma4:12b",
+  "default_agent": "build",
+  "permission": {
+    "read": "allow",
+    "edit": "allow",
+    "glob": "allow",
+    "grep": "allow",
+    "list": "allow",
+    "bash": "ask",
+    "task": "allow",
+    "skill": "allow"
+  },
+  "agent": {
+    "build": {
+      "prompt": "You are a coding agent. Follow the user's request exactly. For simple file operations, use the appropriate tools immediately. Do not explore unrelated files, invoke subagents, load skills, or perform unrelated tasks unless the user explicitly asks. After making a change, verify the result and report it briefly."
+    }
+  }
+}
