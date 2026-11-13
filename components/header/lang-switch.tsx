@@ -1,45 +1,36 @@
+'use client'
 import Link from "next/link"
-import Dot from "../dot";
+import { useState } from 'react'
 
 export default function LangSwitch(){
-    return(
-        <div
-          className="
-            hidden md:flex
-            lex items-center gap-2
-          "
-        >
-          <div className="flex gap-3 border border-zinc-900 bg-zinc-950 rounded-lg p-1 items-center">
+  const langs = ['EN', 'KZ', 'RU']
+  const [active, setActive] = useState('EN')
+  return(
+    <div
+      className="
+        flex gap-3 border border-zinc-400/70 dark:border-zinc-800/70
+        rounded-lg p-1 items-center w-fit"
+      >
+      {
+        langs.map(
+          lang=>(
             <Link
+              key={lang}
               href={'/'}
-              className="
-                bg-orange-600/10 p-1 rounded-sm text-orange-600
-
-              "
+              onClick={() => setActive(lang)}
+              className={`
+                ${
+                  active === lang
+                  ? 'bg-orange-600/10 p-1 rounded-sm text-orange-600'
+                  : 'opacity-70 hover:opacity-100 cursor-pointer p-1 rounded-sm'
+                } 
+              `}
             >
-              EN
+              {lang}
             </Link>
-            
-            <Link href={'/'}
-              className="
-                opacity-70 transition hover:opacity-100 cursor-pointer
-                p-1
-              "
-            >
-              KZ
-            </Link>
-
-            <Link
-              href={'/'}
-              className="
-                opacity-70 transition hover:opacity-100 cursor-pointer
-                p-1
-              "
-            >
-              RU
-            </Link>
-
-          </div>
-        </div>
-    )
+          )
+        )
+      }
+    </div>
+  )
 }

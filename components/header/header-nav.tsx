@@ -6,18 +6,17 @@ import {paths} from "@/lib/paths"
 export default function HeaderNav(){
     return(
         <nav
-            className="
-                hidden md:flex
-                items-center text-sm uppercase
-                tracking-wide text-xs
-            "
-        
+          className="
+            hidden md:flex
+            items-center uppercase
+            tracking-wide text-xs
+          "
         >
           <Link
             href={paths.home}
             className="
               flex flex-col items-center
-              opacity-70 transition hover:opacity-100
+              hover:transition hover:text-orange-600/80
               gap-1  p-3
             "
           >
@@ -29,7 +28,7 @@ export default function HeaderNav(){
             href={paths.portfolio}
             className="
               flex flex-col items-center
-              opacity-70 transition hover:opacity-100
+              hover:transition hover:text-orange-600/80
               gap-1  p-3
             "
           >
@@ -41,7 +40,7 @@ export default function HeaderNav(){
             href={paths.services}
             className="
               flex flex-col items-center
-              opacity-70 transition hover:opacity-100
+              hover:transition hover:text-orange-600/80
               gap-1  p-3
             "
           >
@@ -53,7 +52,7 @@ export default function HeaderNav(){
             href={paths.merch}
             className="
               flex flex-col items-center
-              opacity-70 transition hover:opacity-100
+              hover:transition hover:text-orange-600/80
               gap-1  p-3
             "
           >
@@ -65,7 +64,7 @@ export default function HeaderNav(){
             href={paths.contacts}
             className="
               flex flex-col items-center
-              opacity-70 transition hover:opacity-100
+              hover:transition hover:text-orange-600/80
               gap-1  p-3
             "
           >
@@ -77,7 +76,7 @@ export default function HeaderNav(){
             href={paths.about}
             className="
               flex flex-col items-center
-              opacity-70 transition hover:opacity-100
+              hover:transition hover:text-orange-600/80
               gap-1  p-3
             "
           >

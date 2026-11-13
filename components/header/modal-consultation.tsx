@@ -5,9 +5,10 @@ export default function Consultation(){
         <button
             className="
                 hidden md:flex
-                opacity-70 transition hover:opacity-100 cursor-pointer
+                opacity-70 hover:opacity-100 cursor-pointer
                 gap-1 items-center 
-                bg-zinc-950 border border-zinc-900 p-2 rounded-lg
+                border border-zinc-400 dark:border-zinc-800
+                p-2 rounded-lg
             "
         >
             <Dot size={10} className="text-orange-600"/>

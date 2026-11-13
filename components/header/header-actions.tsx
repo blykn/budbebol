@@ -5,11 +5,20 @@ import ThemeSwitch from "./theme-switch";
 
 export default function HeaderActions(){
     return(
-        <div className="flex gap-1 text-xs">
+        <div className="flex gap-2 text-xs">
             <ThemeSwitch />
-            <LangSwitch />
-            <Consultation />
-            <HeaderBurger />
+            <div
+                className="
+                    hidden md:flex
+                    items-center gap-2
+                "
+            >
+                <LangSwitch />
+                {/* <Consultation /> */}
+            </div>
+            <div className="flex md:hidden">
+                <HeaderBurger />
+            </div>
         </div>
     )
 }
