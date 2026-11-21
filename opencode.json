@@ -1,20 +1,38 @@
 {
   "$schema": "https://opencode.ai/config.json",
-  "model": "ollama/gemma4:12b",
+
+  "model": "ollama/qwen3.5:4b",
   "default_agent": "build",
+
+  "provider": {
+    "ollama": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "Ollama Local",
+      "options": {
+        "baseURL": "http://localhost:11434/v1"
+      },
+      "models": {
+        "qwen3.5:4b": {
+          "name": "Qwen 3.5 4B"
+        },
+        "qwen3.5:latest": {
+          "name": "Qwen 3.5 Latest"
+        },
+        "gemma4:12b": {
+          "name": "Gemma 4 12B"
+        }
+      }
+    }
+  },
+
   "permission": {
     "read": "allow",
     "edit": "allow",
     "glob": "allow",
     "grep": "allow",
     "list": "allow",
-    "bash": "ask",
+    "bash": "allow",
     "task": "allow",
     "skill": "allow"
-  },
-  "agent": {
-    "build": {
-      "prompt": "You are a coding agent. Follow the user's request exactly. For simple file operations, use the appropriate tools immediately. Do not explore unrelated files, invoke subagents, load skills, or perform unrelated tasks unless the user explicitly asks. After making a change, verify the result and report it briefly."
-    }
   }
 }

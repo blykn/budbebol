@@ -9,7 +9,7 @@ export default function LangSwitch(){
     <div
       className="
         flex gap-3 border border-zinc-400/70 dark:border-zinc-800/70
-        rounded-lg p-1 items-center w-fit"
+        rounded-lg p-1 items-center md:w-fit w-full justify-between"
       >
       {
         langs.map(
@@ -21,8 +21,8 @@ export default function LangSwitch(){
               className={`
                 ${
                   active === lang
-                  ? 'bg-orange-600/10 p-1 rounded-sm text-orange-600'
-                  : 'opacity-70 hover:opacity-100 cursor-pointer p-1 rounded-sm'
+                  ? 'bg-orange-600/10 p-1 rounded-sm text-orange-600 p-5 md:p-1'
+                  : 'opacity-70 hover:opacity-100 cursor-pointer p-5 md:p-1 rounded-sm'
                 } 
               `}
             >

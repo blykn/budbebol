@@ -1,7 +1,7 @@
 'use client'
 import Dot from "../dot"
 import { useState } from "react"
-import { Description, Dialog, DialogPanel, DialogTitle, DialogBackdrop, Transition} from '@headlessui/react'
+import { Dialog, DialogPanel, DialogTitle, DialogBackdrop} from '@headlessui/react'
 
 export default function Consultation(){
     let [isOpen, setIsOpen] = useState(false)

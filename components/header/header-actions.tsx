@@ -14,7 +14,7 @@ export default function HeaderActions(){
                 "
             >
                 <LangSwitch />
-                <Consultation />
+                {/* <Consultation /> */}
             </div>
             <div className="flex md:hidden">
                 <HeaderBurger />
