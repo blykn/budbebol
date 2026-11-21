@@ -26,7 +26,8 @@ export default function Greeting(){
             <h2 className="bg-orange-600/5 border border-orange-600/10 rounded-md p-3 text-orange-600 text-xs w-fit">
                 Almaty | 727
             </h2>
-            <MainText />
+            {/* <MainText /> */}
+            <Text />
             <div
                 className="
                     flex flex-col md:flex-row
@@ -178,5 +179,24 @@ function MainText(){
             ТВОРЧЕСКое <br /> объединение <br />
             <span className="text-orange-600">bud bebol</span>
         </h1>
+    )
+}
+
+function Text(){
+    return(
+        <div className="glitch text-center text-7xl">
+            <span aria-hidden="true">
+                ТВОРЧЕСКое <br /> объединение <br />
+                <div className="text-orange-600">bud bebol</div>
+            </span>
+
+            ТВОРЧЕСКое <br /> объединение <br />
+            <div className="text-orange-600">bud bebol</div>
+
+            <span aria-hidden="true">
+                ТВОРЧЕСКое <br /> объединение <br />
+                <div className="text-orange-600">bud bebol</div>
+            </span>
+        </div>
     )
 }
