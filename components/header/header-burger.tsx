@@ -4,6 +4,8 @@ import { useState, useEffect, Fragment } from "react";
 import { createPortal } from "react-dom";
 import { X, Menu } from "lucide-react";
 import LangSwitch from "./lang-switch";
+import {navigation} from "@/lib/navigation"
+import Link from "next/link"
 
 import { Transition, Dialog, TransitionChild, DialogPanel } from '@headlessui/react'
 
@@ -64,16 +66,29 @@ export default function HeaderBurger() {
                     <X />
                   </button>
                 </div>
-                <ul className="text-5xl flex flex-col gap-5 mt-20">
-                  
-                  <li>Главная</li>
-                  <li>Портфолио</li>
-                  <li>Услуги</li>
-                  <li>Мерч</li>
-                  <li>КОнтакты</li>
-                  <li>О нас</li>
+                <ul className="text-4xl flex flex-col gap-5 mt-20">
+                  {
+                    navigation.map(item=>{
+                      const Icon = item.icon;
+
+                      return(
+                        <li key={item.href}>
+                          <Link
+                            href={item.href}
+                            className="
+                              flex items-center
+                              hover:transition hover:text-orange-600/80
+                              gap-3 p-3
+                            "
+                          >
+                            <Icon size={32} />
+                            {item.name}
+                          </Link>
+                        </li>
+                      )
+                    })
+                  }
                 </ul>
-                <LangSwitch />
               </div>
             </DialogPanel>
           </TransitionChild>

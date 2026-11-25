@@ -5,7 +5,6 @@ import {
     Dialog, DialogPanel, DialogTitle, DialogBackdrop,
     Field, Fieldset, Input, Label, Legend, Select, Textarea
 } from '@headlessui/react'
-import { div } from "three/tsl"
 
 export default function Greeting(){
     let [isOpen, setIsOpen] = useState(false)
@@ -51,13 +50,15 @@ export default function Greeting(){
             >
                 <button
                     className="
-                        bg-orange-600 p-3 hover:bg-orange-600/0 border border-orange-600 hover:text-orange-600
+                        p-3 hover:bg-orange-600/0 border border-orange-600 hover:text-orange-600
                         rounded-md transition text-white
+                        hover:bg-none hover:bg-orange-600/0
+                        bg-linear-to-r from-orange-600 to-orange-700
                     "
                 >
                     Смотреть наши работы
                 </button>
-                <button
+                {/* <button
                     onClick={() => setIsOpen(true)}
                     className="
                         border border-border hover:border-orange-600 hover:text-orange-600
@@ -66,7 +67,7 @@ export default function Greeting(){
                 >
                     <Dot size={10} className="text-orange-600"/>
                     Получить консультацию
-                </button>
+                </button> */}
                 <Modal isOpen={isOpen} onClose={() => setIsOpen(false)}/>
             </div>
         </div>
@@ -177,26 +178,34 @@ function MainText(){
             "
         >
             ТВОРЧЕСКое <br /> объединение <br />
-            <span className="text-orange-600">bud bebol</span>
+            <span className="text-orange-600 font-bold">bud bebol</span>
         </h1>
     )
 }
 
 function Text(){
     return(
-        <div className="glitch text-center text-7xl">
-            <span aria-hidden="true">
-                ТВОРЧЕСКое <br /> объединение <br />
-                <div className="text-orange-600">bud bebol</div>
-            </span>
-
+        <div className="text-center text-4xl md:text-7xl dark:text-zinc-200 text-zinc-800">
             ТВОРЧЕСКое <br /> объединение <br />
             <div className="text-orange-600">bud bebol</div>
-
-            <span aria-hidden="true">
-                ТВОРЧЕСКое <br /> объединение <br />
-                <div className="text-orange-600">bud bebol</div>
-            </span>
         </div>
+        // <>
+        //     <span className="text-center text-4xl md:text-7xl dark:text-zinc-300 text-zinc-800">ТВОРЧЕСКое <br /> объединение <br /></span>
+        //     <div className="glitch text-center text-4xl md:text-7xl dark:text-zinc-200 text-zinc-800">
+                
+        //         <span aria-hidden="true">
+        //             {/* ТВОРЧЕСКое <br /> объединение <br /> */}
+        //             <div className="text-orange-600">bud bebol</div>
+        //         </span>
+
+        //         {/* ТВОРЧЕСКое <br /> объединение <br /> */}
+        //         <div className="text-orange-600">bud bebol</div>
+
+        //         <span aria-hidden="true">
+        //             {/* ТВОРЧЕСКое <br /> объединение <br /> */}
+        //             <div className="text-orange-600">bud bebol</div>
+        //         </span>
+        //     </div>
+        // </>
     )
 }

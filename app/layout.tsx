@@ -18,7 +18,13 @@ const geistMono = Geist_Mono({
   
 
 const disketMono = localFont({
-  src: '../public/Disket-Mono-Regular.ttf',
+  src: '../public/JetBrainsMono-Light.woff2',
+  display: 'swap',
+  variable: '--font-disket-mono',
+})
+
+const JetBrainsMonoBold = localFont({
+  src: '../public/JetBrainsMono-Bold.woff2',
   display: 'swap',
   variable: '--font-disket-mono',
 })
@@ -33,16 +39,33 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       suppressHydrationWarning
       lang="en"
-      className={`${disketMono.variable} ${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${disketMono.variable} ${JetBrainsMonoBold.variable} ${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">
+      <body
+        className="
+          min-h-full flex flex-col
+        "
+      >
         <ThemeProvider
           attribute="data-theme"
           defaultTheme="system"
           enableSystem = {true}
         >
+          {/* <div
+            className="
+              min-h-screen
+              bg-[url('/desktop_bb_l.jpg')]
+              dark:bg-[url('/desktop_bb.jpg')]
+              bg-cover
+              bg-center
+              bg-fixed
+            "
+          >
             <Header />
             {children}
+          </div> */}
+          <Header />
+          {children}
         </ThemeProvider>
       </body>
     </html>

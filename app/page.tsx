@@ -6,12 +6,17 @@ import Contacts from '@/components/home/contacts';
 
 export default function Home() {
   return (
-    <main className="flex flex-col flex-1 items-center justify-center font-disket gap-3 relative">
+    <main
+      className="
+        flex flex-col flex-1 items-center justify-center font-disket relative space-y-30
+      "
+    >
       <Greeting />
       <SelectedWork />
       {/* <WorkWith /> */}
       <Services />
-      <Contacts /> 
+      <Contacts />
     </main>
   );
 }
+        

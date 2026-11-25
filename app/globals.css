@@ -35,7 +35,7 @@ body {
   -0.025em -.05em 0 rgba(0,255,0,0.5),
   0.025em 0.05em 0 rgba(0,0,255,0.5);
   position: relative;
-  animation: glitch 2000ms infinite;
+  animation: glitch 5000ms infinite;
 }
 
 .glitch span {

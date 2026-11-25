@@ -2,6 +2,7 @@ const sw = [
     {
         id: 1,
         number: "01",
+        type: 'video',
         title: "bexenze - 24/7",
         date: '26 сент. 2026',
         description: "Lorem ipsum dolor, sit amet consectetur adipisicing elit. Quasi fugit reiciendis adipisci consequatur facilis",
@@ -10,30 +11,48 @@ const sw = [
     {
         id: 2,
         number: "02",
+        type: "music",
         title: "Bexenze - Qara da tüs",
+        date: '13 июня 2024',
+        description: "Lorem ipsum dolor, sit amet consectetur adipisicing elit. Quasi fugit reiciendis adipisci consequatur facilis",
+        link: "https://www.youtube.com/embed/II7vmVxFn5E?si=S5LfnUFKvnDo3ZAF"
+    },
+    {
+        id: 3,
+        number: "03",
+        type: "music",
+        title: "Bexenze - Zor",
         date: '27 окт. 2024',
         description: "Lorem ipsum dolor, sit amet consectetur adipisicing elit. Quasi fugit reiciendis adipisci consequatur facilis",
-        link: "https://www.youtube.com/embed/G8Op6bHgsJ0?si=HAlcJEl-PlkHn70d"
-    },
+        link: "https://www.youtube.com/embed/BNgTeFzd1lA?si=8-TJTRt-0u27nhVQ"
+    }
 ]
 
 export default function SelectedWork(){
     return(
         <div className="w-full">
             <h2 className="text-center font-bold text-4xl md:text-7xl">
-                Избранные <br />
-                <span>
-                    работы
-                </span>
+                Избранные <br /> работы
             </h2>
 
-            <div className="p-4 space-y-5">
+            <div className="p-4 space-y-3">
                 {
                     sw.map(item=>(
                         <div
                             key={item.id}
                             className={
-                                `flex flex-col max-w-7xl mx-auto gap-3 p-4 border border-zinc-400 dark:border-zinc-700 rounded-2xl bg-zinc-800 ${
+                                `flex flex-col max-w-7xl mx-auto gap-3 p-4
+
+                                rounded-2xl
+
+                                border-5
+                                border-zinc-400/30
+                                dark:border-zinc-700/30
+
+                                bg-zinc-400/20
+                                dark:bg-zinc-800/50
+                                
+                                ${
                                     item.id % 2 !== 0 ? "md:flex-row" : "md:flex-row-reverse"
                                 }`
                             }

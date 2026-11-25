@@ -1,6 +1,5 @@
 import Link from "next/link"
-import { Images, AtSign, House, Info, ShoppingBag, BriefcaseBusiness} from 'lucide-react';
-import {paths} from "@/lib/paths"
+import {navigation} from "@/lib/navigation"
 
 
 export default function HeaderNav(){
@@ -12,7 +11,27 @@ export default function HeaderNav(){
             tracking-wide text-xs
           "
         >
-          <Link
+          {
+            navigation.map(item=>{
+              const Icon = item.icon;
+
+              return(
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className="
+                    flex flex-col items-center
+                    hover:transition hover:text-orange-600/80
+                    gap-1  p-3
+                  "
+                >
+                  <Icon size={16} />
+                  {item.name}
+                </Link>
+              )
+            })
+          }
+          {/* <Link
             href={paths.home}
             className="
               flex flex-col items-center
@@ -82,7 +101,7 @@ export default function HeaderNav(){
           >
             <Info size={16}/>
             О нас
-          </Link>
+          </Link> */}
         </nav>
     )
 }
