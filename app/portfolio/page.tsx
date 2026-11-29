@@ -1,15 +1,126 @@
 "use client";
+import { siSpotify, siYoutubemusic, siApplemusic } from "simple-icons"
+import { Tab, TabGroup, TabList, TabPanel, TabPanels } from '@headlessui/react'
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
+
+const platforms = [
+    {
+        name: "Spotify",
+        link: "https://open.spotify.com/artist/2jNGmO9NCjidn9KI6yysdU",
+        icon: siSpotify,
+        color: "#1ED760"
+    },
+    {
+        name: "Apple Music",
+        link: "https://music.apple.com/ru/artist/bexenze/1726659127",
+        icon: siApplemusic,
+        color: "#FA243C"
+    },
+    {
+        name: "YouTube Music",
+        link: "https://music.youtube.com/@budbebol",
+        icon: siYoutubemusic,
+        color: "#FF0000"
+    },
+]
+
+const portfolio = [
+    {
+        id: 1,
+        number: "01",
+        type: 'video',
+        title: "Bexenze - Ves",
+        date: '27 окт. 2024',
+        description: "Lorem ipsum dolor, sit amet consectetur adipisicing elit. Quasi fugit reiciendis adipisci consequatur facilis",
+        link: "https://www.youtube.com/embed/DcsjvfHinLM?si=YkrJ0ftYnTu5djk3",
+    },
+    {
+        id: 2,
+        number: "02",
+        type: "music",
+        title: "Bexenze - Sen",
+        date: '26 мая 2025',
+        description: "Lorem ipsum dolor, sit amet consectetur adipisicing elit. Quasi fugit reiciendis adipisci consequatur facilis",
+        link: "https://www.youtube.com/embed/viWfWPTMHuI?si=mIie4xTigs2Inhx7"
+    }
+]
 
 
 export default function Portfolio(){
     return(
-        <div className="flex flex-1 items-center justify-center p-4 min-h-screen">
-            portfolio
-            <audio controls preload="none">
-                <source src="/Dj Polina - Sunstroke.mp3" type="audio/mpeg" />
-            </audio>
+        <div className="flex flex-1 items-center justify-center p-4 min-h-screen flex-col">
+            {/* <TabGroup>
+                <TabList className="flex">
+                    <Tab className="bg-rose-600">Музыка</Tab>
+                    <Tab>Видео</Tab>
+                </TabList>
+                <TabPanels>
+                    <TabPanel>Content 1</TabPanel>
+                    <TabPanel>Content 2</TabPanel>
+                </TabPanels>
+            </TabGroup> */}
+
+
+            <div className="p-4 space-y-3 min-h-screen">
+                {
+                    portfolio.map(item=>(
+                        <div
+                            key={item.id}
+                            className={
+                                `flex flex-col max-w-7xl mx-auto gap-3 p-4
+
+                                rounded-2xl
+
+                                border-5
+                                border-zinc-400/30
+                                dark:border-zinc-700/30
+
+                                bg-zinc-400/20
+                                dark:bg-zinc-800/50
+                                
+                                ${
+                                    item.id % 2 !== 0 ? "md:flex-row" : "md:flex-row-reverse"
+                                }`
+                            }
+                        >
+                            <iframe
+                                src={item.link}
+                                title="YouTube video player"
+                                className="w-full aspect-video rounded-lg mx-auto overflow-hidden" 
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                allowFullScreen
+                            />
+                            <div className="flex flex-col gap-2 w-full">
+                                <div className="flex flex-row gap-2 md:flex-col text-2xl">
+                                    <h3 className="md:text-7xl text-orange-600">{item.number}</h3>
+                                    <h3 className="md:text-4xl dark:text-zinc-200 text-zinc-800">{item.title}</h3>
+                                </div>
+                                <p className="border border-zinc-400 dark:border-zinc-700 rounded-md w-fit p-1 text-xs">{item.date}</p>
+                                <p>{item.description}</p>
+                            </div>
+                        </div>
+                    ))
+                }
+            </div>
+
+            {/* {platforms.map((platform) => (
+                <a
+                    key={platform.name}
+                    href={platform.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center gap-3 hover:opacity-70 transition"
+                >
+                    <svg viewBox="0 0 24 24" className="w-9 h-9">
+                        <path
+                            d={platform.icon.path}
+                            fill={platform.color}
+                        />
+                    </svg>
+                    {platform.name}
+                </a>
+            ))} */}
         </div>
     )
 }

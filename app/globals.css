@@ -19,7 +19,7 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
-  --font-disket: var(--font-disket-mono);
+  --font-jetbrains: var(--font-jetbrains-mono);
 }
 
 body {

@@ -8,7 +8,8 @@ export default function Home() {
   return (
     <main
       className="
-        flex flex-col flex-1 items-center justify-center font-disket relative space-y-30
+        flex flex-col flex-1 items-center justify-center relative space-y-30
+        
       "
     >
       <Greeting />

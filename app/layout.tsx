@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import localFont from 'next/font/local'
 import { ThemeProvider } from "next-themes";
+import CartProvider from "@/contexts/cart-provider";
 
 import Header from "../components/header/header";
 
@@ -17,17 +18,21 @@ const geistMono = Geist_Mono({
 });
   
 
-const disketMono = localFont({
-  src: '../public/JetBrainsMono-Light.woff2',
+const jetBrains = localFont({
+  src: [
+    {
+      path: '../public/JetBrainsMono-Light.woff2',
+      weight: '300'
+    },
+    {
+      path: '../public/JetBrainsMono-Bold.woff2',
+      weight: '700'
+    }
+  ],
+  variable: '--font-jetbrains-mono',
   display: 'swap',
-  variable: '--font-disket-mono',
 })
 
-const JetBrainsMonoBold = localFont({
-  src: '../public/JetBrainsMono-Bold.woff2',
-  display: 'swap',
-  variable: '--font-disket-mono',
-})
 
 export const metadata: Metadata = {
   title: "Create Next App",
@@ -39,11 +44,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       suppressHydrationWarning
       lang="en"
-      className={`${disketMono.variable} ${JetBrainsMonoBold.variable} ${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${jetBrains.variable} ${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body
         className="
           min-h-full flex flex-col
+          
         "
       >
         <ThemeProvider
@@ -64,8 +70,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <Header />
             {children}
           </div> */}
-          <Header />
-          {children}
+          <div className="font-jetbrains font-light">
+            <CartProvider>
+              <Header />
+              {children}
+            </CartProvider>
+          </div>
         </ThemeProvider>
       </body>
     </html>
