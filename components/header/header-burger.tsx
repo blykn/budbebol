@@ -33,7 +33,13 @@ export default function HeaderBurger() {
       </button>
 
       <Transition show={isOpen}>
-        <Dialog onClose={closeMobileMenu} className="relative z-50">
+        <Dialog onClose={closeMobileMenu}
+          className="
+            relative z-50
+            font-jetbrains font-light
+          "
+        
+        >
           {/* <TransitionChild
             as={Fragment}
             enter="transition-all ease-in-out duration-300"

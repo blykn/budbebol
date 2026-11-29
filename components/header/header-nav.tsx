@@ -1,14 +1,16 @@
 import Link from "next/link"
 import {navigation} from "@/lib/navigation"
-
+import ThemeSwitch from "./theme-switch";
+import { Play } from "lucide-react";
+import CartButton from "./cart-button";
 
 export default function HeaderNav(){
     return(
         <nav
           className="
-            hidden md:flex
+            flex
             items-center uppercase
-            tracking-wide text-xs
+            tracking-wide text-xs gap-2
           "
         >
           {
@@ -20,88 +22,36 @@ export default function HeaderNav(){
                   key={item.href}
                   href={item.href}
                   className="
-                    flex flex-col items-center
+                    flex items-center
                     hover:transition hover:text-orange-600/80
-                    gap-1  p-3
+                    gap-1 p-3 md:p-2 border border-zinc-400 dark:border-zinc-800 rounded-lg
                   "
                 >
-                  <Icon size={16} />
+                  <Icon size={16} className="size-6 md:size-4"/>
                   {item.name}
                 </Link>
               )
             })
           }
-          {/* <Link
-            href={paths.home}
+          <a
+            href="https://www.beatstars.com/bexenzewrld"
             className="
-              flex flex-col items-center
-              hover:transition hover:text-orange-600/80
-              gap-1  p-3
-            "
-          >
-            <House size={16} />
-            Главная
-          </Link>
+              p-3 md:p-2
 
-          <Link
-            href={paths.portfolio}
-            className="
-              flex flex-col items-center
+              flex items-center gap-1
               hover:transition hover:text-orange-600/80
-              gap-1  p-3
-            "
-          >
-            <Images size={16}/>
-            Портфолио
-          </Link>
 
-          <Link
-            href={paths.services}
-            className="
-              flex flex-col items-center
-              hover:transition hover:text-orange-600/80
-              gap-1  p-3
+              rounded-lg
+              border
+              border-zinc-400
+              dark:border-zinc-800
             "
           >
-            <BriefcaseBusiness size={16}/>
-            Услуги
-          </Link>
-
-          <Link
-            href={paths.merch}
-            className="
-              flex flex-col items-center
-              hover:transition hover:text-orange-600/80
-              gap-1  p-3
-            "
-          >
-            <ShoppingBag size={16}/>
-            Мерч
-          </Link>
-
-          <Link
-            href={paths.contacts}
-            className="
-              flex flex-col items-center
-              hover:transition hover:text-orange-600/80
-              gap-1  p-3
-            "
-          >
-            <AtSign size={16}/>
-            Контакты
-          </Link>
-
-          <Link
-            href={paths.about}
-            className="
-              flex flex-col items-center
-              hover:transition hover:text-orange-600/80
-              gap-1  p-3
-            "
-          >
-            <Info size={16}/>
-            О нас
-          </Link> */}
+            <Play size={16} className="size-6 md:size-4"/>
+            Beats
+          </a>
+          <CartButton />
+          <ThemeSwitch />
         </nav>
     )
 }

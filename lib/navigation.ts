@@ -1,21 +1,21 @@
 import { House, Briefcase, ShoppingBag, User, Mail, Info } from "lucide-react";
 
 export const navigation = [
-    {
-        name: "Главная",
-        href: "/",
-        icon: House,
-    },
+    // {
+    //     name: "Главная",
+    //     href: "/",
+    //     icon: House,
+    // },
     // {
     //     name: "Услуги",
     //     href: "/services",
     //     icon: Briefcase,
     // },
-    {
-        name: "Портфолио",
-        href: "/portfolio",
-        icon: User,
-    },
+    // {
+    //     name: "Портфолио",
+    //     href: "/portfolio",
+    //     icon: User,
+    // },
     {
         name: "Мерч",
         href: "/merch",

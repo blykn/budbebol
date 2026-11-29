@@ -19,7 +19,8 @@ export default function ThemeSwitch(){
         <button
             onClick={() => setTheme(resolvedTheme === 'dark' ? 'light' : 'dark')}
             className="
-                opacity-70 hover:opacity-100 cursor-pointer
+                transition-[color] hover:text-orange-600/80
+                cursor-pointer
                 border border-zinc-400 dark:border-zinc-800 rounded-lg p-3 md:p-2
             "
         >

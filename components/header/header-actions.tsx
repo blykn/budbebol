@@ -13,7 +13,7 @@ export default function HeaderActions(){
                     items-center gap-2
                 "
             >
-                <LangSwitch />
+                {/* <LangSwitch /> */}
                 {/* <Consultation /> */}
             </div>
             <div className="flex md:hidden">

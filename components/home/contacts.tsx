@@ -33,7 +33,7 @@ export default function Contacts(){
             <h2 className="text-center font-bold text-4xl md:text-7xl">
                 Связь с нами
             </h2>
-            <div className="flex w-full p-4 gap-3">
+            <div className="flex flex-col md:flex-row w-full p-4 gap-3">
                 <div
                     className="
                         w-full p-4 space-y-10
@@ -51,10 +51,10 @@ export default function Contacts(){
                 >
                     <div className="text-3xl font-bold">
                         Контакты
-                        <div className="text-lg">
+                        <div className="text-lg font-light">
                             budbebol@gmail.com
                         </div>
-                        <div className="text-lg">
+                        <div className="text-lg font-light">
                             Казахстан, Алма-Ата
                         </div>
                     </div>
@@ -79,7 +79,7 @@ export default function Contacts(){
                 >
                     <Fieldset className="space-y-8 p-4">
                         <Legend className="text-2xl font-bold text-center">
-                            Получить консультацию <br /> или <br /> заказать работу
+                            Получить консультацию <br /> или <br /> Заказать работу
                         </Legend>
                         {
                             fields.map(item=>(
@@ -128,6 +128,8 @@ export default function Contacts(){
 
                                                     dark:border-zinc-700
                                                     dark:hover:border-zinc-600
+
+                                                    
                                                 "
                                             />
                                         )

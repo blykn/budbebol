@@ -1,9 +1,12 @@
+import Link from "next/link"
+import { Headphones } from "lucide-react"
+
 const sw = [
     {
         id: 1,
         number: "01",
         type: 'video',
-        title: "bexenze - 24/7",
+        title: "Bexenze - 24/7",
         date: '26 сент. 2026',
         description: "Lorem ipsum dolor, sit amet consectetur adipisicing elit. Quasi fugit reiciendis adipisci consequatur facilis",
         link: "https://www.youtube.com/embed/EpCsB4EETbg?si=_KyZOy7rkXDVgRB0",
@@ -25,14 +28,32 @@ const sw = [
         date: '27 окт. 2024',
         description: "Lorem ipsum dolor, sit amet consectetur adipisicing elit. Quasi fugit reiciendis adipisci consequatur facilis",
         link: "https://www.youtube.com/embed/BNgTeFzd1lA?si=8-TJTRt-0u27nhVQ"
+    },
+    {
+        id: 4,
+        number: "04",
+        type: 'video',
+        title: "Bexenze - Ves",
+        date: '27 окт. 2024',
+        description: "Lorem ipsum dolor, sit amet consectetur adipisicing elit. Quasi fugit reiciendis adipisci consequatur facilis",
+        link: "https://www.youtube.com/embed/DcsjvfHinLM?si=YkrJ0ftYnTu5djk3",
+    },
+    {
+        id: 5,
+        number: "05",
+        type: "music",
+        title: "Bexenze - Sen",
+        date: '26 мая 2025',
+        description: "Lorem ipsum dolor, sit amet consectetur adipisicing elit. Quasi fugit reiciendis adipisci consequatur facilis",
+        link: "https://www.youtube.com/embed/viWfWPTMHuI?si=mIie4xTigs2Inhx7"
     }
 ]
 
 export default function SelectedWork(){
     return(
-        <div className="w-full">
-            <h2 className="text-center font-bold text-4xl md:text-7xl">
-                Избранные <br /> работы
+        <section className="w-full scroll-mt-24" id="selected_works">
+            <h2 className="text-center text-4xl md:text-7xl">
+                Портфолио
             </h2>
 
             <div className="p-4 space-y-3">
@@ -60,13 +81,14 @@ export default function SelectedWork(){
                             <iframe
                                 src={item.link}
                                 title="YouTube video player"
+                                
                                 className="w-full aspect-video rounded-lg mx-auto overflow-hidden" 
                                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                                 allowFullScreen
                             />
                             <div className="flex flex-col gap-2 w-full">
                                 <div className="flex flex-row gap-2 md:flex-col text-2xl">
-                                    <h3 className="md:text-7xl text-orange-600">{item.number}</h3>
+                                    <h3 className="md:text-7xl text-orange-600 font-bold">{item.number}</h3>
                                     <h3 className="md:text-4xl dark:text-zinc-200 text-zinc-800">{item.title}</h3>
                                 </div>
                                 <p className="border border-zinc-400 dark:border-zinc-700 rounded-md w-fit p-1 text-xs">{item.date}</p>
@@ -76,6 +98,37 @@ export default function SelectedWork(){
                     ))
                 }
             </div>
-        </div>
+            <a
+                href=""
+                className="
+                    flex items-center gap-1
+                    block w-fit
+                    mx-auto p-3
+
+                    bg-orange-600
+                    hover:bg-orange-600/0
+                    hover:bg-none hover:bg-orange-600/0
+
+                    border border-orange-600
+
+                    text-white hover:text-orange-600
+
+                    rounded-lg transition
+                    
+                    duration-300
+                "
+            >
+                {/* <Headphones /> */}
+                Слушать на любой площадке
+            </a>
+            {/* <Link
+                href={'/portfolio'}
+                className="block w-fit mx-auto bg-orange-600/90 text-white p-3 rounded-lg"
+            >
+                Смотреть все работы
+            </Link> */}
+        </section>
     )
 }
+
+// https://open.spotify.com/artist/2jNGmO9NCjidn9KI6yysdU
