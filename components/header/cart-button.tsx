@@ -15,7 +15,7 @@ export default function CartButton({
 
     return(
         <Link
-            href={'/cart'}
+            href={href}
             className="
                 relative
                 p-3 md:p-2

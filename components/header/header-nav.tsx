@@ -50,7 +50,7 @@ export default function HeaderNav(){
             <Play size={16} className="size-6 md:size-4"/>
             Beats
           </a>
-          <CartButton />
+          <CartButton href={`/cart`}/>
           <ThemeSwitch />
         </nav>
     )

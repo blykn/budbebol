@@ -61,8 +61,10 @@ export default function SelectedWork(){
                     sw.map(item=>(
                         <div
                             key={item.id}
-                            className={
-                                `flex flex-col max-w-7xl mx-auto gap-3 p-4
+                            className={`
+                                flex flex-col
+                                
+                                max-w-7xl mx-auto gap-3 p-4
 
                                 rounded-2xl
 
@@ -75,18 +77,25 @@ export default function SelectedWork(){
                                 
                                 ${
                                     item.id % 2 !== 0 ? "md:flex-row" : "md:flex-row-reverse"
-                                }`
-                            }
+                                }
+                            `}
                         >
                             <iframe
                                 src={item.link}
                                 title="YouTube video player"
-                                
-                                className="w-full aspect-video rounded-lg mx-auto overflow-hidden" 
                                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                                 allowFullScreen
+                                className="
+                                    w-full aspect-video rounded-lg mx-auto overflow-hidden
+                                    flex-1 min-w-0
+                                " 
                             />
-                            <div className="flex flex-col gap-2 w-full">
+                            <div
+                                className="
+                                    flex flex-col gap-2 w-full
+                                    flex-1 min-w-0
+                                "
+                            >
                                 <div className="flex flex-row gap-2 md:flex-col text-2xl">
                                     <h3 className="md:text-7xl text-orange-600 font-bold">{item.number}</h3>
                                     <h3 className="md:text-4xl dark:text-zinc-200 text-zinc-800">{item.title}</h3>
