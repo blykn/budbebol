@@ -29,6 +29,10 @@ body {
   overflow-x: hidden;
 }
 
+svg path {
+  shape-rendering: geometricPrecision;
+}
+
 .glitch{
   text-shadow:
   0.05em 0 0 rgba(255,0,0,0.5),

@@ -16,11 +16,11 @@ export const navigation = [
     //     href: "/portfolio",
     //     icon: User,
     // },
-    {
-        name: "Мерч",
-        href: "/merch",
-        icon: ShoppingBag,
-    },
+    // {
+    //     name: "Мерч",
+    //     href: "/merch",
+    //     icon: ShoppingBag,
+    // },
     // {
     //     name: "Контакты",
     //     href: "/contacts",

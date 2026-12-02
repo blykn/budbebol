@@ -13,7 +13,7 @@ export default function HeaderNav(){
             tracking-wide text-xs gap-2
           "
         >
-          {
+          {/* { //navigations.ts
             navigation.map(item=>{
               const Icon = item.icon;
 
@@ -32,9 +32,11 @@ export default function HeaderNav(){
                 </Link>
               )
             })
-          }
+          } */}
+          
           <a
             href="https://www.beatstars.com/bexenzewrld"
+            target="_blank"
             className="
               p-3 md:p-2
 
@@ -50,7 +52,8 @@ export default function HeaderNav(){
             <Play size={16} className="size-6 md:size-4"/>
             Beats
           </a>
-          <CartButton href={`/cart`}/>
+
+          {/* <CartButton href={`/cart`}/> */}
           <ThemeSwitch />
         </nav>
     )

@@ -119,7 +119,7 @@ function Text(){
             "
         >
             ТВОРЧЕСКОЕ <br /> ОБЪЕДИНЕНИЕ <br />
-            <div className="text-orange-600">BUD BEBOL</div>
+            <div className="text-orange-600 text-2xl md:text-5xl">BUDBEBOL</div>
         </div>
     )
 }
