@@ -21,10 +21,10 @@ export default function HeaderLogo(){
 
             tl.to(elements, {
                 opacity: 1,
-                scale: 0.95,
+                scale: 1,
                 duration: 0.4,
                 stagger: 0.15,
-                ease: "back.out(1.5)",
+                ease: "power4.out",
             })
         }, logoRef)
 

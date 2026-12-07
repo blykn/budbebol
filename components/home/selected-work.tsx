@@ -81,6 +81,7 @@ export default function SelectedWork(){
                             `}
                         >
                             <iframe
+                                loading="lazy"
                                 src={item.link}
                                 title="YouTube video player"
                                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"

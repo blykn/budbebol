@@ -6,7 +6,7 @@ export default function Header() {
   return (
     <header
       className="
-        sticky w-full top-0 z-50 border-b border-zinc-400/70 dark:border-zinc-800/70
+        fixed w-full top-0 z-50 border-b border-zinc-400/70 dark:border-zinc-800/70
         bg-header/90 backdrop-blur
       "
     >

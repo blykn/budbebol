@@ -57,11 +57,36 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           defaultTheme="system"
           enableSystem = {true}
         >
+          {/* <video
+            autoPlay
+            loop
+            muted
+            playsInline
+            preload="auto"
+            className="fixed inset-0 w-full h-full object-cover -z-10 hidden md:block"
+          >
+            <source src="/bg.webm" type="video/webm" />
+          </video>
+          <video
+            autoPlay
+            loop
+            muted
+            playsInline
+            preload="auto"
+            className="fixed inset-0 w-full h-full object-cover -z-10 md:hidden block"
+          >
+            <source src="/bg_m.webm" type="video/webm" />
+          </video> */}
+
+          {/* <Header />
+          {children} */}
+
           {/* <div
             className="
               min-h-screen
-              bg-[url('/desktop_bb_l.jpg')]
+              bg-[url('/coord.png')]
               dark:bg-[url('/desktop_bb.jpg')]
+              dark:md:bg-[url('/coord.jpg')]
               bg-cover
               bg-center
               bg-fixed
@@ -70,6 +95,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <Header />
             {children}
           </div> */}
+
           <div className="font-jetbrains font-light">
             <CartProvider>
               <Header />

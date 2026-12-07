@@ -17,7 +17,7 @@ export default function HeaderActions(){
                 {/* <Consultation /> */}
             </div>
             <div className="flex md:hidden">
-                <HeaderBurger />
+                {/* <HeaderBurger /> */}
             </div>
         </div>
     )

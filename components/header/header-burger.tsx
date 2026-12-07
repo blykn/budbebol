@@ -73,7 +73,7 @@ export default function HeaderBurger() {
                   </button>
                 </div>
                 <ul className="text-4xl flex flex-col gap-5 mt-20">
-                  {
+                  {/* {
                     navigation.map(item=>{
                       const Icon = item.icon;
 
@@ -93,7 +93,7 @@ export default function HeaderBurger() {
                         </li>
                       )
                     })
-                  }
+                  } */}
                 </ul>
               </div>
             </DialogPanel>
