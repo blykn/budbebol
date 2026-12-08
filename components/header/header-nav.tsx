@@ -41,12 +41,14 @@ export default function HeaderNav(){
               p-3 md:p-2
 
               flex items-center gap-1
-              hover:transition hover:text-orange-600/80
+              hover:transition hover:text-rose-500/70
 
               rounded-lg
               border
-              border-zinc-400
-              dark:border-zinc-800
+              border-rose-500
+              dark:border-rose-500
+              hover:border-rose-500/70
+              text-rose-500
             "
           >
             <Play size={16} className="size-6 md:size-4"/>

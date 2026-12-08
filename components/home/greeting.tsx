@@ -27,7 +27,7 @@ export default function Greeting(){
                     scale: 1,
                     filter: 'blur(0px)',
                     duration: 1,
-                    stagger: 0.3,
+                    stagger: 0.2,
                     ease: 'circ.out',
                 }
             );
@@ -60,47 +60,47 @@ export default function Greeting(){
     //     return () => ctx.revert();
     // }, []);
 
-    // useEffect(() => {
-    //     const previousRestoration = history.scrollRestoration;
+    useEffect(() => {
+        const previousRestoration = history.scrollRestoration;
 
-    //     history.scrollRestoration = 'manual';
+        history.scrollRestoration = 'manual';
 
-    //     const handleAnchorClick = (e:any) => {
-    //         const link = e.target.closest('a[href^="#"]');
+        const handleAnchorClick = (e:any) => {
+            const link = e.target.closest('a[href^="#"]');
 
-    //         if (!link) return;
+            if (!link) return;
 
-    //         const href = link.getAttribute('href');
+            const href = link.getAttribute('href');
 
-    //         if (!href || href === '#') return;
+            if (!href || href === '#') return;
 
-    //         const target = document.querySelector(href);
+            const target = document.querySelector(href);
 
-    //         if (!target) return;
+            if (!target) return;
 
-    //         e.preventDefault();
+            e.preventDefault();
 
-    //         target.scrollIntoView({
-    //             behavior: 'smooth',
-    //             block: 'start'
-    //         });
+            target.scrollIntoView({
+                behavior: 'smooth',
+                block: 'start'
+            });
 
-    //         history.replaceState(
-    //             null,
-    //             '',
-    //             window.location.pathname
-    //         );
-    //     };
+            history.replaceState(
+                null,
+                '',
+                window.location.pathname
+            );
+        };
 
-    //     document.addEventListener('click', handleAnchorClick);
+        document.addEventListener('click', handleAnchorClick);
 
-    //     window.scrollTo(0, 0);
+        window.scrollTo(0, 0);
 
-    //     return () => {
-    //         document.removeEventListener('click', handleAnchorClick);
-    //         history.scrollRestoration = previousRestoration;
-    //     };
-    // }, []);
+        return () => {
+            document.removeEventListener('click', handleAnchorClick);
+            history.scrollRestoration = previousRestoration;
+        };
+    }, []);
 
 
     return(

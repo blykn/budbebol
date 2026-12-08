@@ -11,7 +11,7 @@ export default function ThemeSwitch() {
             onClick={() => setTheme(resolvedTheme === 'dark' ? 'light' : 'dark')}
             aria-label="Переключить тему"
             className="
-                transition-colors hover:text-orange-600/80
+                transition-[color] hover:text-orange-600/80
                 cursor-pointer
                 border border-zinc-400 dark:border-zinc-800
                 rounded-lg p-3 md:p-2
