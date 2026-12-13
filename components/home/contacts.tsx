@@ -26,7 +26,7 @@ export default function Contacts(){
                     <div className="text-3xl font-bold">
                         Контакты
                         <div className="text-lg font-light">
-                            budbebol@gmail.com
+                            bexenzewrld@gmail.com
                         </div>
                         <div className="text-lg font-light">
                             Казахстан, Алма-Ата
