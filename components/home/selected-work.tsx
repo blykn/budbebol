@@ -1,5 +1,7 @@
 import Link from "next/link"
 import { Headphones } from "lucide-react"
+import { siSpotify, siApplemusic, siYoutubemusic } from "simple-icons"
+import { ArrowUpRight } from "lucide-react"
 
 const sw = [
     {
@@ -52,7 +54,7 @@ const sw = [
 export default function SelectedWork(){
     return(
         <section className="w-full scroll-mt-24" id="selected_works">
-            <h2 className="text-center text-4xl md:text-7xl">
+            <h2 className="text-center font-bold text-4xl md:text-7xl">
                 Портфолио
             </h2>
 
@@ -109,7 +111,63 @@ export default function SelectedWork(){
                 }
             </div>
 
-            <a
+            
+            <div className="flex flex-col items-center gap-3 mt-20">
+                <h2 className="font-bold text-4xl md:text-7xl">Слушать на площадках</h2>
+                <div
+                    className="
+                        flex flex-col md:flex-row
+                        max-w-7xl w-full mx-auto p-4
+                        justify-around gap-3
+                    "
+                >
+                    <div className="flex items-center justify-center text-xl md:text-4xl w-full hover:text-[#1ED760] rounded-lg cursor-pointer bg-zinc-800/70 p-5">
+                        <a
+                            href="https://open.spotify.com/artist/2jNGmO9NCjidn9KI6yysdU"
+                            target="_blank"
+                            className="flex items-center gap-2"
+                        >
+                            <svg viewBox="0 0 24 24" className="flex-1 h-9 ">
+                                <path d={siSpotify.path} fill="currentColor"/>
+                            </svg>
+                            Spotify
+                            <ArrowUpRight />
+                        </a>
+                    </div>
+
+                    <div className="flex items-center justify-center text-xl md:text-4xl w-full hover:text-[#FA243C] rounded-lg cursor-pointer bg-zinc-800/70 p-5">
+                        <a
+                            href="https://music.apple.com/ru/artist/bexenze/1726659127"
+                            target="_blank"
+                            className="flex items-center gap-2"
+                        >
+                            <svg viewBox="0 0 24 24" className="flex-1 h-9 ">
+                                <path d={siApplemusic.path} fill="currentColor"/>
+                            </svg>
+                            
+                            Apple Music
+                            <ArrowUpRight />
+                        </a>
+                    </div>
+
+                    <div className="flex items-center justify-center text-xl md:text-4xl w-full hover:text-[#FF0000] rounded-lg cursor-pointer bg-zinc-800/70 p-5">
+                        <a
+                            href="https://music.youtube.com/@budbebol"
+                            target="_blank"
+                            className="flex items-center gap-2"
+                        >
+                            <svg viewBox="0 0 24 24" className="flex-1 h-9 ">
+                                <path d={siYoutubemusic.path} fill="currentColor"/>
+                            </svg>
+                            
+                            YouTube Music
+                            <ArrowUpRight />
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            {/* <a
                 href=""
                 className="
                     flex items-center gap-1
@@ -129,9 +187,10 @@ export default function SelectedWork(){
                     duration-300
                 "
             >
-                {/* <Headphones /> */}
+                <Headphones />
                 Слушать на любой площадке
-            </a>
+            </a> */}
+
             {/* <Link
                 href={'/portfolio'}
                 className="block w-fit mx-auto bg-orange-600/90 text-white p-3 rounded-lg"
