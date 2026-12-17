@@ -18,7 +18,7 @@ export default function Footer(){
                             flex items-center justify-center text-sm md:text-sm w-full p-5
 
                             dark:bg-zinc-900
-                            bg-zinc-300
+                            bg-zinc-100
                             border-t-2
                             border-zinc-400/30
                             dark:border-zinc-700
