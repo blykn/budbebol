@@ -6,6 +6,7 @@ import { ThemeProvider } from "next-themes";
 import CartProvider from "@/contexts/cart-provider";
 
 import Header from "../components/header/header";
+import Footer from "@/components/footer/footer";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -49,7 +50,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body
         className="
           min-h-full flex flex-col
-          cross-grid
+          
         "
       >
         <ThemeProvider
@@ -96,10 +97,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             {children}
           </div> */}
 
-          <div className="font-jetbrains font-light">
+          <div className="font-jetbrains font-light cross-grid">
             <CartProvider>
               <Header />
               {children}
+              <Footer />
             </CartProvider>
           </div>
         </ThemeProvider>

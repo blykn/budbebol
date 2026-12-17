@@ -70,11 +70,11 @@ export default function SelectedWork(){
 
                                 rounded-2xl
 
-                                border-5
+                                border-2
                                 border-zinc-400/30
                                 dark:border-zinc-700/30
 
-                                bg-zinc-400/20
+                                bg-zinc-300/20
                                 dark:bg-zinc-800/50
                                 
                                 ${
@@ -121,11 +121,25 @@ export default function SelectedWork(){
                         justify-around gap-3
                     "
                 >
-                    <div className="flex items-center justify-center text-xl md:text-4xl w-full hover:text-[#1ED760] rounded-lg cursor-pointer bg-zinc-800/70 p-5">
+                    <div
+                        className="
+                            flex items-center justify-center text-xl md:text-4xl w-full hover:text-[#1ED760] rounded-lg cursor-pointer  p-5
+
+                            dark:bg-zinc-800/50
+                            bg-zinc-300/20
+                            border-2
+                            border-zinc-400/30
+                            dark:border-zinc-700/30
+                        "
+                    >
                         <a
                             href="https://open.spotify.com/artist/2jNGmO9NCjidn9KI6yysdU"
                             target="_blank"
-                            className="flex items-center gap-2"
+                            className="
+                                flex items-center gap-2
+
+                                
+                            "
                         >
                             <svg viewBox="0 0 24 24" className="flex-1 h-9 ">
                                 <path d={siSpotify.path} fill="currentColor"/>
@@ -135,7 +149,17 @@ export default function SelectedWork(){
                         </a>
                     </div>
 
-                    <div className="flex items-center justify-center text-xl md:text-4xl w-full hover:text-[#FA243C] rounded-lg cursor-pointer bg-zinc-800/70 p-5">
+                    <div
+                        className="
+                            flex items-center justify-center text-xl md:text-4xl w-full hover:text-[#FA243C] rounded-lg cursor-pointer p-5
+
+                            dark:bg-zinc-800/50
+                            bg-zinc-300/20
+                            border-2
+                            border-zinc-400/30
+                            dark:border-zinc-700/30
+                        "
+                    >
                         <a
                             href="https://music.apple.com/ru/artist/bexenze/1726659127"
                             target="_blank"
@@ -150,7 +174,17 @@ export default function SelectedWork(){
                         </a>
                     </div>
 
-                    <div className="flex items-center justify-center text-xl md:text-4xl w-full hover:text-[#FF0000] rounded-lg cursor-pointer bg-zinc-800/70 p-5">
+                    <div
+                        className="
+                            flex items-center justify-center text-xl md:text-4xl w-full hover:text-[#FF0000] rounded-lg cursor-pointer p-5
+
+                            dark:bg-zinc-800/50
+                            bg-zinc-300/20
+                            border-2
+                            border-zinc-400/30
+                            dark:border-zinc-700/30
+                        "
+                    >
                         <a
                             href="https://music.youtube.com/@budbebol"
                             target="_blank"

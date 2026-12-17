@@ -14,12 +14,12 @@ export default function Contacts(){
 
                         rounded-2xl
 
-                        border-5
+                        dark:bg-zinc-800/50
+                        bg-zinc-300/20
+                        border-2
                         border-zinc-400/30
                         dark:border-zinc-700/30
 
-                        bg-zinc-400/20
-                        dark:bg-zinc-800/50
                         h-fit
                     "
                 >
@@ -43,12 +43,11 @@ export default function Contacts(){
                         w-full
                         rounded-2xl
 
-                        border-5
+                        dark:bg-zinc-800/50
+                        bg-zinc-300/20
+                        border-2
                         border-zinc-400/30
                         dark:border-zinc-700/30
-
-                        bg-zinc-400/20
-                        dark:bg-zinc-800/50
                     "
                 >
                     <ContactForm />

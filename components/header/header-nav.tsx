@@ -37,22 +37,39 @@ export default function HeaderNav(){
           <a
             href="https://www.beatstars.com/bexenzewrld"
             target="_blank"
+            rel="noopener noreferrer"
             className="
-              p-3 md:p-2
+              group inline-flex items-center gap-1
+              p-3 md:p-1
 
-              flex items-center gap-1
-              hover:transition hover:text-rose-500/70
-
-              rounded-lg
-              border
+              rounded-lg border
               border-rose-500
               dark:border-rose-500
-              hover:border-rose-500/70
               text-rose-500
+
+              hover:border-rose-500/70
+              hover:text-rose-500/70
+              transition-colors
             "
           >
-            <Play size={16} className="size-6 md:size-4"/>
-            Beats
+            <div className="grid h-6 overflow-hidden">
+              <div className="
+                col-start-1 row-start-1
+                flex flex-col
+                transition-transform duration-300 ease-in-out
+                group-hover:-translate-y-6
+              ">
+                <div className="flex h-6 shrink-0 items-center gap-1">
+                  <Play className="size-6 md:size-4" />
+                  Beats
+                </div>
+
+                <div className="flex h-6 shrink-0 items-center gap-1">
+                  <Play className="size-6 md:size-4" />
+                  Beats
+                </div>
+              </div>
+            </div>
           </a>
 
           {/* <CartButton href={`/cart`}/> */}

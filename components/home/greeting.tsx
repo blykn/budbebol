@@ -107,7 +107,7 @@ export default function Greeting(){
         <div
             ref={containerRef}
             className="
-                flex flex-col items-center justify-center gap-3 min-h-screen w-full max-w-7xl relative
+                flex flex-col items-center justify-center gap-3 min-h-[calc(100vh-4rem)] w-full max-w-7xl relative
             "
         >
             <h2 className="bg-orange-600/5 border border-orange-600/10 rounded-md p-3 text-orange-600 text-xs w-fit animate-item">

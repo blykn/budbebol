@@ -9,7 +9,7 @@ export default function Home() {
     <main
       className="
         flex flex-col flex-1 items-center justify-center relative space-y-30
-        
+        pt-16
       "
     >
       <Greeting />

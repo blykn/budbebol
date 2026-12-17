@@ -42,13 +42,15 @@ export default function Services(){
                                 key={section.id}
                                 className="
                                     p-4 w-full space-y-10 h-fit
-                                    mr-auto dark:bg-zinc-800/50 bg-zinc-400/20
+                                    mr-auto
                                     rounded-2xl
                                     
-                                    border-5
+
+                                    dark:bg-zinc-800/50
+                                    bg-zinc-300/20
+                                    border-2
                                     border-zinc-400/30
                                     dark:border-zinc-700/30
-                                    
                                 "
                             >
                                 {
