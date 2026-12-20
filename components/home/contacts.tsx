@@ -1,5 +1,6 @@
 import SvgIcons from "./svg"
 import ContactForm from "./contact-form"
+import ContactForm2 from "./contact-form2"
 
 export default function Contacts(){
     return(
@@ -50,7 +51,8 @@ export default function Contacts(){
                         dark:border-zinc-700/30
                     "
                 >
-                    <ContactForm />
+                    {/* <ContactForm /> */}
+                    <ContactForm2 />
                 </div>
             </div>
         </div>
