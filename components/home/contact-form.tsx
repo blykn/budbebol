@@ -44,15 +44,18 @@ export default function ContactForm() {
         setIsSuccess(false);
 
         try {
+            const accessKey = process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY!;
             const formData = new FormData(form);
-            formData.append("access_key", "b00863de-2d46-4e18-9c02-00d539d77367");
+            formData.append("access_key", accessKey);
+            console.log("formData1", formData)
 
             const response = await fetch("https://api.web3forms.com/submit", {
                 method: "POST",
                 body: formData
             });
-
+            console.log("resp1", response)
             const data = await response.json();
+            
 
             if (data.success) {
                 form.reset();

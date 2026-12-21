@@ -5,6 +5,12 @@ import Services from '@/components/home/services';
 import Contacts from '@/components/home/contacts';
 
 export default function Home() {
+  const obj = {
+    name: 'ivan'
+  }
+  const map = new Map()
+  map.set("name", "ivan");
+  console.log('qq', obj, map)
   return (
     <main
       className="

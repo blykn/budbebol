@@ -50,15 +50,13 @@ const fields = [
 }[];
 
 export default function ContactForm2() {
-    const [serverMessage, setServerMessage] = useState("");
+    const [serverMessage, setServerMessage] = useState<string | undefined>("");
     const [isSuccess, setIsSuccess] = useState(false)
 
     const {
         register,
         handleSubmit,
-        setError,
         reset,
-        getFieldState,
         formState: {
             errors,
             isSubmitting,
@@ -79,28 +77,14 @@ export default function ContactForm2() {
     const onSubmit: SubmitHandler<ContactFormValues> = async (values) => {
         setServerMessage("");
         setIsSuccess(false);
-
+        
         try {
-            const formData = new FormData();
+            const result = await submitContactForm(values);
+            console.log("debug", result)
 
-            Object.entries(values).forEach(([key, value]) => {
-                formData.append(key, value as string);
-            });
-
-            formData.append("access_key", "b00863de-2d46-4e18-9c02-00d539d77367");
-
-            const response = await fetch(
-                "https://api.web3forms.com/submit",
-                {
-                    method: "POST",
-                    body: formData,
-                }
-            );
-
-            const data = await response.json();
-
-            if (data.success) {
-                setServerMessage("Сообщение успешно отправлено!");
+            if (result.success) {
+                console.log("if dont exec")
+                setServerMessage(result.message);
                 setIsSuccess(true);
 
                 reset();
@@ -108,12 +92,20 @@ export default function ContactForm2() {
                 setTimeout(() => {
                     setIsSuccess(false);
                 }, 3000);
+
             } else {
-                setServerMessage("Ошибка отправки сообщения.");
+                console.log("else exec")
+                setServerMessage(
+                    result.message || "Проверьте правильность заполнения формы."
+                );
             }
+
         } catch (error) {
             console.error(error);
-            setServerMessage("Не удалось отправить сообщение. Попробуйте позже.");
+            console.log("catch dont exec")
+            setServerMessage(
+                "Не удалось отправить сообщение. Попробуйте позже."
+            );
         }
     };
 
@@ -127,7 +119,7 @@ export default function ContactForm2() {
                 </Legend>
                 {
                     fields.map(item=>{
-                        const error = getFieldState(item.name).error;
+                        const error = errors[item.name];
 
                         return (
                             <Field key={item.name}>
@@ -196,11 +188,19 @@ export default function ContactForm2() {
                                     )
                                 }
                             </Field>
+                            
                         )
                     })
                 }
             </Fieldset>
-            <div className="flex gap-4 w-full p-4">
+            <div className="flex flex-col gap-4 w-full p-4">
+
+                {/* {serverMessage && (
+                    <p className="text-red-500">
+                        {serverMessage}
+                    </p>
+                )} */}
+
                 <button
                     type="submit"
                     disabled={isSubmitting}
@@ -230,36 +230,6 @@ export default function ContactForm2() {
                         )
                     }
                 </button>
-
-                {/* <button
-                    type="submit"
-                    disabled={isLoading}
-                    className="
-                        flex items-center justify-center gap-2
-                        bg-orange-600 p-3
-                        hover:bg-orange-600/0
-                        border border-orange-600
-                        hover:text-orange-600
-                        rounded-md transition text-white w-full
-                        disabled:opacity-70
-                    "
-                >
-                    {
-                        isLoading ? (
-                            <>
-                                <LoaderCircle className="animate-spin" size={20} />
-                                Отправка...
-                            </>
-                        ) : isSuccess ? (
-                            <>
-                                <Check size={20} />
-                                Отправлено
-                            </>
-                        ) : (
-                            "Отправить"
-                        )
-                    }
-                </button> */}
             </div>
         </form>
     );

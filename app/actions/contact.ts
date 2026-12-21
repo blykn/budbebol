@@ -1,44 +1,63 @@
 "use server";
 
+import { Resend } from "resend";
+import * as React from "react";
+
 import { contactSchema } from "@/lib/validations/contact";
+import { EmailTemplate } from "@/components/email-template";
+
+const resend = new Resend(process.env.RESEND_API_KEY);
 
 export async function submitContactForm(data: unknown) {
-  // Повторная серверная проверка
+
     const validation = contactSchema.safeParse(data);
 
     if (!validation.success) {
-        const errors = validation.error.issues.reduce<
-            Record<string, string[]>
-        >((acc, issue) => {
-            const field = issue.path[0];
-
-            if (typeof field === "string") {
-                acc[field] ??= [];
-                acc[field].push(issue.message);
-            }
-
-            return acc;
-        }, {});
-
         return {
             success: false,
-            errors,
+            message: "Проверьте правильность заполнения формы.",
         };
     }
 
-    // Получаем уже проверенные данные
     const { name, email, phone, description } = validation.data;
 
-    try {
-        // Здесь будет сохранение в БД,
-        // отправка email или другая бизнес-логика.
+    if (!process.env.RESEND_API_KEY || !process.env.CONTACT_EMAIL) {
+        console.error("Resend environment variables are missing");
 
-        console.log({
-            name,
-            email,
-            phone,
-            description,
+        return {
+            success: false,
+            message: "Ошибка конфигурации сервера.",
+        };
+    }
+
+    try {
+        const { data: result, error } = await resend.emails.send({
+            from: "Acme <onboarding@resend.dev>",
+
+            to: [process.env.CONTACT_EMAIL],
+
+            replyTo: email,
+
+            subject: `Новая заявка от ${name}`,
+
+            react: React.createElement(EmailTemplate, {
+                name,
+                email,
+                phone,
+                description,
+            }),
         });
+
+        if (error) {
+            console.error("Resend error:", error);
+
+            return {
+                success: false,
+                message: "Не удалось отправить сообщение.",
+            };
+        }
+
+        console.log("Email sent:", result?.id);
 
         return {
             success: true,
