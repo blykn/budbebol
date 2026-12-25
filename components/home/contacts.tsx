@@ -1,6 +1,6 @@
 import SvgIcons from "./svg"
 import ContactForm from "./contact-form"
-import ContactForm2 from "./contact-form2"
+
 
 export default function Contacts(){
     return(
@@ -52,7 +52,7 @@ export default function Contacts(){
                     "
                 >
                     {/* <ContactForm /> */}
-                    <ContactForm2 />
+                    <ContactForm />
                 </div>
             </div>
         </div>

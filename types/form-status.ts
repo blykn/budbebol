@@ -1,0 +1,1 @@
+export type Status = "idle" | "captcha" |"submitting" | "success" | "error";

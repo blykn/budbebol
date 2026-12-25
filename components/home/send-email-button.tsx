@@ -1,11 +1,5 @@
 "use client";
 
-import { Check, LoaderCircle } from "lucide-react";
-
-import { Turnstile } from "@marsidev/react-turnstile";
-
-import { useState, useEffect } from "react";
-
 import {
     Description,
     Dialog,
@@ -13,39 +7,31 @@ import {
     DialogPanel,
     DialogTitle,
 } from "@headlessui/react";
+import { Check, LoaderCircle } from "lucide-react";
+import { Turnstile } from "@marsidev/react-turnstile";
+import { useState, useEffect } from "react";
+
+import type { Status } from "@/types/form-status";
 
 type Props = {
-    isSubmitting: boolean;
-    isSuccess: boolean;
     isOpen: boolean;
     onClose: () => void;
+    status: Status;
     onCaptchaSuccess: (token: string) => Promise<void>;
 };
 
 export default function SendEmail({
-    isSubmitting,
-    isSuccess,
     isOpen,
     onClose,
+    status,
     onCaptchaSuccess,
 }: Props) {
-    const [captchaKey, setCaptchaKey] = useState(0);
-
-    useEffect(() => {
-        if (isOpen) {
-            setCaptchaKey((prev) => prev + 1);
-        }
-    }, [isOpen]);
-
-    const handleCaptchaSuccess = async (token: string) => {
-        await onCaptchaSuccess(token);
-    };
 
     return (
-        <div>
+        <>
             <button
                 type="submit"
-                disabled={isSubmitting}
+                disabled={status === "submitting" || status === "success"}
                 className="
                     flex items-center justify-center gap-2
                     bg-orange-600 p-3
@@ -56,12 +42,12 @@ export default function SendEmail({
                     disabled:opacity-70
                 "
             >
-                {isSubmitting ? (
+                {status === "submitting" ? (
                     <>
                         <LoaderCircle className="animate-spin" size={20} />
                         Отправка...
                     </>
-                ) : isSuccess ? (
+                ) : status === "success" ? (
                     <>
                         <Check size={20} />
                         Отправлено
@@ -88,38 +74,14 @@ export default function SendEmail({
                             Пройдите проверку, чтобы отправить заявку.
                         </Description>
 
-                        <div className="flex justify-center">
-                            <Turnstile
-                                key={captchaKey}
-                                siteKey={
-                                    process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY!
-                                }
-                                onSuccess={handleCaptchaSuccess}
-                                onExpire={() => {
-                                    console.log("CAPTCHA expired");
-                                }}
-                                onError={() => {
-                                    console.error("CAPTCHA error");
-                                }}
-                            />
-                        </div>
-
-                        <button
-                            type="button"
-                            onClick={onClose}
-                            disabled={isSubmitting}
-                            className="
-                                w-full rounded-lg border border-zinc-300
-                                px-4 py-2 text-zinc-700
-                                hover:bg-zinc-100
-                                disabled:opacity-50
-                            "
-                        >
-                            Отмена
-                        </button>
+                        <Turnstile
+                            siteKey={process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY!}
+                            onSuccess={onCaptchaSuccess}
+                        />
                     </DialogPanel>
                 </div>
             </Dialog>
-        </div>
+        </>
     );
 }
+
