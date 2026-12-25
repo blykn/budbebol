@@ -4,6 +4,8 @@ import "./globals.css";
 import localFont from 'next/font/local'
 import { ThemeProvider } from "next-themes";
 import CartProvider from "@/contexts/cart-provider";
+import SmoothScroll from "@/components/smooth-scroll";
+import "lenis/dist/lenis.css";
 
 import Header from "../components/header/header";
 import Footer from "@/components/footer/footer";
@@ -100,7 +102,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <div className="font-jetbrains font-light cross-grid">
             <CartProvider>
               <Header />
-              {children}
+              <SmoothScroll>
+                {children}
+              </SmoothScroll>
               <Footer />
             </CartProvider>
           </div>
