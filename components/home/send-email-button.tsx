@@ -42,7 +42,7 @@ export default function SendEmail({
                     disabled:opacity-70
                 "
             >
-                {status === "submitting" ? (
+                {status === "submitting" || status === "captcha" ? (  //status === "submitting" || "captcha"   <-----ОШИБКА СИНТАКСИСА
                     <>
                         <LoaderCircle className="animate-spin" size={20} />
                         Отправка...
