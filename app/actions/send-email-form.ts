@@ -2,49 +2,56 @@
 
 import { Resend } from "resend";
 import * as React from "react";
+import { z } from "zod";
 
 import { contactSchema } from "@/lib/validations/contact";
 import { EmailTemplate } from "@/components/email-template";
+import { verifyCaptcha } from "./captcha";
 
 const resend = new Resend(process.env.RESEND_API_KEY);
 
+const submissionSchema = contactSchema.extend({
+    captchaToken: z.string().min(1),
+});
+
 export async function submitContactForm(data: unknown) {
 
-    const validation = contactSchema.safeParse(data);
+    // 1. Серверная валидация
+    const validation = submissionSchema.safeParse(data);
 
     if (!validation.success) {
         return {
             success: false,
+            error: "VALIDATION_ERROR",
             message: "Проверьте правильность заполнения формы.",
         };
     }
 
-    const { name, email, phone, description } = validation.data;
+    const {
+        captchaToken,
+        ...formValues
+    } = validation.data;
 
-    if (!process.env.RESEND_API_KEY || !process.env.CONTACT_EMAIL) {
-        console.error("Resend environment variables are missing");
+    // 2. Проверка CAPTCHA
+    const isCaptchaValid = await verifyCaptcha(captchaToken);
 
+    if (!isCaptchaValid) {
         return {
             success: false,
-            message: "Ошибка конфигурации сервера.",
+            error: "CAPTCHA_FAILED",
+            message: "Не удалось пройти проверку CAPTCHA.",
         };
     }
 
+    // 3. Отправка письма
     try {
         const { data: result, error } = await resend.emails.send({
-            from: "Acme <onboarding@resend.dev>",
-
-            to: [process.env.CONTACT_EMAIL],
-
-            replyTo: email,
-
-            subject: `Новая заявка от ${name}`,
-
+            from: "Budbebol web site <onboarding@resend.dev>",
+            to: [process.env.CONTACT_EMAIL!],
+            replyTo: formValues.email,
+            subject: `Новая заявка от ${formValues.name}`,
             react: React.createElement(EmailTemplate, {
-                name,
-                email,
-                phone,
-                description,
+                ...formValues,
             }),
         });
 
@@ -53,11 +60,10 @@ export async function submitContactForm(data: unknown) {
 
             return {
                 success: false,
+                error: "EMAIL_SEND_FAILED",
                 message: "Не удалось отправить сообщение.",
             };
         }
-
-        console.log("Email sent:", result?.id);
 
         return {
             success: true,
@@ -65,10 +71,11 @@ export async function submitContactForm(data: unknown) {
         };
 
     } catch (error) {
-        console.error("Contact form error:", error);
+        console.error("Email sending failed:", error);
 
         return {
             success: false,
+            error: "SERVER_ERROR",
             message: "Ошибка сервера. Попробуйте позже.",
         };
     }
