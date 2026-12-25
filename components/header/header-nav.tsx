@@ -10,7 +10,7 @@ export default function HeaderNav(){
           className="
             flex
             items-center uppercase
-            tracking-wide text-xs gap-2
+            tracking-wide text-xs gap-3
           "
         >
           {/* { //navigations.ts
@@ -50,6 +50,8 @@ export default function HeaderNav(){
               hover:border-rose-500/70
               hover:text-rose-500/70
               transition-colors
+              bg-rose-600/15
+              shadow-[0_0_15px_rgba(199,0,54,0.7)]
             "
           >
             <div className="grid h-6 overflow-hidden">

@@ -15,7 +15,6 @@ export default function Header() {
           mx-auto flex h-16 max-w-7xl items-center
           justify-between px-4 font-disket
         "
-        
       >
         <HeaderLogo />
         <HeaderNav />

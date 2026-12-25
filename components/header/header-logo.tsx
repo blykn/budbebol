@@ -32,7 +32,12 @@ export default function HeaderLogo(){
     }, [])
 
     return(
-        <Link href="/" className="text-lg font-bold tracking-widest uppercase text-zinc-700 dark:text-zinc-400">
+        <Link
+            href="/"
+            className="
+                text-lg font-bold tracking-widest uppercase text-zinc-700 dark:text-zinc-400
+            "
+        >
             <svg
                 ref={logoRef}
                 xmlns="http://www.w3.org/2000/svg"
