@@ -84,9 +84,9 @@ export default function ContactForm() {
     };
 
     return (
-        <div className="min-h-screen flex flex-col justify-center items-center">
+        <div className="flex flex-col justify-center items-center">
 
-            <form onSubmit={handleSubmit(onSubmit)} noValidate>
+            <form onSubmit={handleSubmit(onSubmit)} noValidate className="w-full">
                 <Fieldset className="space-y-8 p-4">
                     <Legend className="text-2xl font-bold text-center">
                         Получить консультацию <br />
